@@ -1,33 +1,24 @@
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.sqlite3
+# Logs
+logs
 *.log
-*.pot
-*.mo
-*.env
-.env.*
-venv/
-ENV/
-env/
-.venv/
-node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
 .DS_Store
-.idea/
-.vscode/
-*.egg-info/
-/dist/
-/build/
-*.pem
-*.sqlite3-journal
-/staticfiles/
-media/
-
-# Python
-*.py[cod]
-*$py.class
-
-# IDE
-.vscode/
-.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

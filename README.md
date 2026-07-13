@@ -1,55 +1,16 @@
-# AfyaLink AI
+# React + Vite
 
-## Backend & Database Engineer Role
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-This repository is being prepared as the shared backend foundation for the AfyaLink AI platform.
+Currently, two official plugins are available:
 
-### What has been scaffolded
-- Django project: `afyalink`
-- Django app: `core`
-- Custom user model with role support
-- Initial models for patients, hospitals, ambulances, blood inventory, resources, referrals, and AI assessments
-- Django REST Framework and JWT authentication configuration
-- API router and base viewsets
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-### Backend setup
+## React Compiler
 
-1. Create a Python virtual environment:
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-2. Install dependencies:
-```powershell
-pip install -r requirements.txt
-```
-3. Copy environment variables:
-```powershell
-Copy-Item .env.example .env
-```
-4. Update `.env` with your PostgreSQL credentials and secret key.
-5. Run migrations:
-```powershell
-python manage.py migrate
-```
-6. Create a superuser:
-```powershell
-python manage.py createsuperuser
-```
-7. Run the development server:
-```powershell
-python manage.py runserver
-```
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-### Branch workflow
-- Stay on your backend branch
-- Create feature branches for each task
-- Pull `main` frequently
-- Use PRs to merge code when ready
+## Expanding the Oxlint configuration
 
-### Next backend priorities
-1. Finalize database schema and relations
-2. Implement authentication and role-based access
-3. Build API endpoints for core models
-4. Coordinate with Research/AI/Frontend teams on data contracts
-5. Add automated tests for models and endpoints
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.

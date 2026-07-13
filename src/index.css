@@ -1,0 +1,193 @@
+/**
+ * index.css — Global Styles
+ * --------------------------
+ * Custom font + design tokens applied across the entire app.
+ * Bootstrap handles layout; this file handles personality.
+ *
+ * Font: Inter — clean, modern, widely used in healthcare software.
+ * Palette: Calm blues and slate tones (not harsh, not clinical white).
+ */
+
+/* Import Inter font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ─────────────────────────────────────────
+   DESIGN TOKENS (CSS Variables)
+   Change these to retheme the whole app
+───────────────────────────────────────── */
+:root {
+  /* Primary — a calm, trustworthy blue (not harsh) */
+  --color-primary: #2563a8;
+  --color-primary-light: #3b7dd8;
+  --color-primary-dark: #1a4a80;
+
+  /* Accent — subtle teal for highlights */
+  --color-accent: #0e9f8e;
+
+  /* Backgrounds */
+  --color-bg: #f4f6f9;          /* page background — off-white, easy on eyes */
+  --color-sidebar: #1e2a3a;     /* dark sidebar */
+  --color-card: #ffffff;        /* card/panel background */
+
+  /* Text */
+  --color-text-primary: #1f2937;   /* near-black, not harsh */
+  --color-text-secondary: #6b7280; /* muted grey for labels */
+  --color-text-light: #f9fafb;     /* for dark backgrounds */
+
+  /* Borders */
+  --color-border: #e5e7eb;
+
+  /* Status colors */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #0284c7;
+
+  /* Spacing */
+  --sidebar-width: 240px;
+  --navbar-height: 60px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+/* ─────────────────────────────────────────
+   BASE RESET & TYPOGRAPHY
+───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings — slightly tighter weight than Bootstrap default */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Links */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary-light);
+}
+
+/* ─────────────────────────────────────────
+   BOOTSTRAP OVERRIDES
+   Soften Bootstrap's default sharp look
+───────────────────────────────────────── */
+
+/* Buttons — use our primary color */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+}
+
+/* Cards — softer shadow, slightly rounded */
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form controls — slightly softer border */
+.form-control,
+.form-select {
+  border-color: var(--color-border);
+  border-radius: 7px;
+  font-size: 0.93rem;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-primary-light);
+  box-shadow: 0 0 0 3px rgba(37, 99, 168, 0.12);
+}
+
+/* Form labels */
+.form-label {
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ─────────────────────────────────────────
+   LAYOUT UTILITIES
+───────────────────────────────────────── */
+
+/* Main content area (sits next to sidebar) */
+.main-content {
+  margin-left: var(--sidebar-width);
+  padding: 24px;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  transition: margin-left 0.25s ease;
+}
+
+/* On mobile — no sidebar offset */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: 16px;
+  }
+}
+
+/* Page title bar */
+.page-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-header h2 {
+  font-size: 1.35rem;
+  margin-bottom: 2px;
+}
+
+.page-header p {
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Stat cards on dashboard */
+.stat-card {
+  border-radius: 10px;
+  padding: 20px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Scrollbar — subtle, not chunky */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
