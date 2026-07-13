@@ -1,0 +1,21 @@
+# ─────────────────────────────────────────────────────
+# .env — Environment Variables
+# ─────────────────────────────────────────────────────
+# IMPORTANT: Never commit this file to GitHub.
+# Add .env to your .gitignore file.
+#
+# In Vite, all variables MUST start with VITE_ to be
+# accessible inside React components via import.meta.env
+# ─────────────────────────────────────────────────────
+
+# Django Backend API URL
+# Development: your local Django server
+# Production: replace with your deployed backend URL
+VITE_API_BASE_URL=http://127.0.0.1:8000/api
+
+# Africa's Talking SMS API
+VITE_AT_API_KEY=your_africastalking_api_key_here
+VITE_AT_USERNAME=your_africastalking_username_here
+
+# App name (used in titles and headers)
+VITE_APP_NAME=Healthcare Referral System
